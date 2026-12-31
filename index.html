@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#171b3d">
+<title>Color Ball Sort 3D</title>
+<style>
+:root{--bg:#171b3d;--panel:#252b55;--ink:#fff;--muted:#b9c2ed}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% -15%,#5864a7 0,#292f62 35%,#171b3d 75%);display:flex;justify-content:center}
+.app{width:min(100%,720px);min-height:100vh;padding:18px 16px 28px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:900;letter-spacing:.3px;font-size:clamp(20px,5vw,28px);text-shadow:0 3px 0 #10132b}.logo span{color:#ffd45e}
+.level{background:#ffffff19;border:1px solid #ffffff30;border-radius:999px;padding:8px 13px;font-weight:750}
+.stats{display:flex;justify-content:center;gap:10px;margin:22px 0 8px}.pill{background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:8px 15px;text-align:center;min-width:94px}.pill small{display:block;color:var(--muted);font-size:11px}.pill b{font-size:18px}
+.tip{text-align:center;color:#dbe0ff;font-size:14px;margin:10px 0 22px}
+.board{flex:1;display:flex;align-content:center;align-items:center;justify-content:center;flex-wrap:wrap;gap:22px 17px;padding:20px 4px;min-height:310px}
+.tube{position:relative;width:clamp(54px,15vw,72px);height:clamp(170px,45vw,210px);border:3px solid #d8e7ff9c;border-top:5px solid #f0f6ff;border-radius:12px 12px 24px 24px;border-top-color:#eaf4ff;background:linear-gradient(90deg,#ffffff24,#ffffff08 28%,#ffffff30 78%,#ffffff10);box-shadow:inset 5px 0 8px #fff2,inset -5px 0 8px #10152d55,0 12px 22px #080b2466;display:flex;flex-direction:column-reverse;align-items:center;padding:7px 4px 9px;gap:2px;cursor:pointer;transition:transform .18s,border-color .18s}
+.tube:before{content:"";position:absolute;top:-8px;left:-4px;right:-4px;height:9px;border-radius:7px;background:linear-gradient(#fff,#9db5e8);box-shadow:0 3px 5px #080b2455}
+.tube.selected{transform:translateY(-12px);border-color:#ffe17b;box-shadow:0 0 0 4px #ffe17b35,0 15px 25px #080b2466}
+.ball{width:calc(100% - 4px);aspect-ratio:1;border-radius:50%;flex:0 0 auto;max-height:42px;box-shadow:inset -5px -7px 9px #0003,inset 4px 5px 8px #fff8,0 3px 5px #090d2d66;position:relative}
+.ball:after{content:"";position:absolute;top:15%;left:20%;width:25%;height:15%;border-radius:50%;background:#ffffffa8;filter:blur(1px);transform:rotate(-35deg)}
+.red{background:radial-gradient(circle at 32% 25%,#ffb2b2,#ff4c68 48%,#a91445)}.blue{background:radial-gradient(circle at 32% 25%,#c0f5ff,#36b9ff 48%,#1450bb)}.yellow{background:radial-gradient(circle at 32% 25%,#fff9bd,#ffd43b 48%,#c77b0c)}.green{background:radial-gradient(circle at 32% 25%,#c6ffd2,#42dc91 48%,#08744d)}.purple{background:radial-gradient(circle at 32% 25%,#f0c8ff,#ae68ed 48%,#5726a0)}.orange{background:radial-gradient(circle at 32% 25%,#ffe0b8,#ff963e 48%,#b94a16)}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+button{border:0;border-radius:14px;padding:12px 17px;font-weight:800;font-size:14px;color:#20264e;background:linear-gradient(#fff,#dce5ff);box-shadow:0 4px 0 #9aa9d6;cursor:pointer}
+button.primary{background:linear-gradient(#ffe58d,#ffbd45);box-shadow:0 4px 0 #bb7620}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9aa9d6}
+button:disabled{opacity:.4;cursor:default}
+.message{min-height:24px;text-align:center;color:#ffdf82;font-weight:700;font-size:14px}
+footer{text-align:center;color:#9ea9da;font-size:11px;margin-top:8px}
+.overlay{position:fixed;inset:0;background:#090d2dcc;display:none;align-items:center;justify-content:center;padding:22px;z-index:5}.dialog{background:linear-gradient(145deg,#38427d,#22284f);border:1px solid #ffffff40;border-radius:24px;padding:26px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 60px #0008}.dialog h2{margin:0 0 8px}.dialog p{color:#d3dbff}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="logo">COLOR <span>BALL</span> SORT 3D</div><div class="level" id="level">LEVEL 1</div></header>
+<section class="stats"><div class="pill"><small>MOVES</small><b id="moves">0</b></div><div class="pill"><small>BEST</small><b id="best">—</b></div></section>
+<div class="tip">Tap a tube, then tap another tube to move its top ball.</div>
+<section class="board" id="board" aria-label="Puzzle tubes"></section>
+<div class="message" id="message" aria-live="polite">Sort each colour into its own tube!</div>
+<div class="controls"><button id="undo">↶ Undo</button><button id="restart">⟲ Restart</button><button class="primary" id="next" disabled>Next level ➜</button></div>
+<footer>Tip: You can move a ball onto the same colour, or into an empty tube.</footer>
+</main>
+<div class="overlay" id="overlay"><div class="dialog"><h2>🎉 Level complete!</h2><p>All colours sorted. Great work!</p><button class="primary" id="dialogNext">Play next level</button></div></div>
+<script>
+const colors=['red','blue','yellow','green','purple','orange'];
+let level=1,tubes=[],moves=0,history=[],initial=[],selected=-1;
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeLevel(){
+ const count=Math.min(3+Math.floor((level-1)/2),6), chosen=colors.slice(0,count);
+ let balls=[];chosen.forEach(c=>{for(let i=0;i<4;i++)balls.push(c)});
+ shuffle(balls);tubes=[];for(let i=0;i<count;i++)tubes.push(balls.slice(i*4,i*4+4));tubes.push([],[]);
+ initial=clone(tubes);moves=0;history=[];selected=-1;render();
+}
+function clone(x){return x.map(t=>t.slice())}
+function render(){
+ $('board').innerHTML='';
+ tubes.forEach((tube,i)=>{
+  const el=document.createElement('div');el.className='tube'+(selected===i?' selected':'');el.setAttribute('role','button');el.setAttribute('aria-label',`Tube ${i+1}, ${tube.length} balls`);el.onclick=()=>tap(i);
+  tube.forEach(c=>{const b=document.createElement('div');b.className='ball '+c;el.appendChild(b)});
+  $('board').appendChild(el);
+ });
+ $('level').textContent='LEVEL '+level;$('moves').textContent=moves;
+ $('best').textContent=localStorage.getItem('cbs-best-'+level)||'—';
+ $('undo').disabled=!history.length;$('next').disabled=!won();
+}
+function tap(i){
+ $('message').textContent='';
+ if(selected<0){if(tubes[i].length){selected=i;render()}return}
+ if(selected===i){selected=-1;render();return}
+ const from=tubes[selected],to=tubes[i],ball=from[from.length-1];
+ if(ball && to.length<4 && (!to.length||to[to.length-1]===ball)){
+  history.push(clone(tubes));to.push(from.pop());moves++;selected=-1;render();
+  if(won()){let old=+(localStorage.getItem('cbs-best-'+level)||Infinity);if(moves<old)localStorage.setItem('cbs-best-'+level,moves);render();$('overlay').style.display='flex'}
+ }else if(to.length){selected=i;render();$('message').textContent='Choose an empty tube or one with the same colour.'}
+ else {$('message').textContent='That tube is full.'}
+}
+function won(){return tubes.every(t=>!t.length|| (t.length===4&&t.every(c=>c===t[0])))}
+$('undo').onclick=()=>{if(history.length){tubes=history.pop();moves=Math.max(0,moves-1);selected=-1;render();$('message').textContent='Move undone.'}};
+$('restart').onclick=()=>{tubes=clone(initial);moves=0;history=[];selected=-1;render();$('message').textContent='Level restarted.'};
+function next(){level++;$('overlay').style.display='none';$('message').textContent='';makeLevel()}
+$('next').onclick=next;$('dialogNext').onclick=next;
+makeLevel();
+</script>
+</body>
+</html>

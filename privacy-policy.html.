@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Color Ball Sort 3D</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.7;
+      background: #f5f7ff;
+      color: #222;
+    }
+    h1, h2 { color: #5145cd; }
+    a { color: #5145cd; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p><strong>Game:</strong> Color Ball Sort 3D</p>
+  <p><strong>Last updated:</strong> [Add publication date]</p>
+
+  <h2>1. Introduction</h2>
+  <p>This Privacy Policy explains how Color Ball Sort 3D handles
+  information when visitors play the game.</p>
+
+  <h2>2. Information Collection</h2>
+  <p>The current game does not require players to create an account
+  or provide personal information. Game progress may be stored
+  locally in the player's browser.</p>
+
+  <h2>3. Advertising</h2>
+  <p>If advertising services are added in the future, this policy
+  will be updated to explain the relevant advertising technologies
+  and data practices before they are enabled.</p>
+
+  <h2>4. Children's Privacy</h2>
+  <p>We do not knowingly ask children to submit personal information.
+  Any future services will be reviewed for applicable child-privacy
+  requirements.</p>
+
+  <h2>5. Changes to This Policy</h2>
+  <p>This policy may be updated when the game or its services change.</p>
+
+  <h2>6. Contact</h2>
+  <p>For privacy questions, contact:
+  [Parent/guardian-managed contact email]</p>
+
+  <p><a href="index.html">Back to Game</a></p>
+</body>
+</html>
